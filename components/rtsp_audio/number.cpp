@@ -12,7 +12,7 @@ static const char *const TAG = "rtsp_audio.number";
 void RtspAudioLowCutFilterNumber::setup() {
   float value = this->initial_value_;
   if (this->restore_value_) {
-    this->pref_ = global_preferences->make_preference<float>(this->get_object_id_hash());
+    this->pref_ = this->make_entity_preference<float>();
     float stored;
     if (this->pref_.load(&stored))
       value = stored;
@@ -42,7 +42,7 @@ void RtspAudioLowCutFilterNumber::control(float value) {
 void RtspAudioHighCutFilterNumber::setup() {
   float value = this->initial_value_;
   if (this->restore_value_) {
-    this->pref_ = global_preferences->make_preference<float>(this->get_object_id_hash());
+    this->pref_ = this->make_entity_preference<float>();
     float stored;
     if (this->pref_.load(&stored))
       value = stored;
@@ -69,7 +69,7 @@ void RtspAudioHighCutFilterNumber::control(float value) {
 void RtspAudioGainDbNumber::setup() {
   float value = this->initial_value_;
   if (this->restore_value_) {
-    this->pref_ = global_preferences->make_preference<float>(this->get_object_id_hash());
+    this->pref_ = this->make_entity_preference<float>();
     float stored;
     if (this->pref_.load(&stored))
       value = stored;
